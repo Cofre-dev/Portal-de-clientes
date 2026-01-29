@@ -1,0 +1,16 @@
+[
+    {
+        "razon_social": "Francisco Allende",
+        "rut_empresa": "215461327",
+        "email": "rojascofrem@gmail.com",
+        "telefono": "+56958444125",
+        "direccion": "nueva uno 6476\nApt. 2109 b",
+        "user_id": 3,
+        "created_at": "2025-12-04 20:26:25",
+        "nombre_cliente": "Matias Cofré",
+        "empresa": "Francisco Allende",
+        "correo_contacto": "rojascofrem@gmail.com",
+        "id": 2,
+        "updated_at": "2025-12-04 20:26:25"
+    }
+]

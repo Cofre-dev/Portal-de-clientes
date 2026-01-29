@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Login Redirect</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .test-section {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        h1 { color: #1a365d; }
+        h2 { color: #2c5282; }
+        .success { color: #38a169; }
+        .error { color: #e53e3e; }
+        .info { color: #2c5282; }
+        pre {
+            background: #f7fafc;
+            padding: 10px;
+            border-radius: 4px;
+            overflow-x: auto;
+        }
+        button {
+            background: #1a365d;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background: #2d4a68;
+        }
+    </style>
+</head>
+<body>
+    <h1>🔧 Test de Redirección de Login</h1>
+
+    <div class="test-section">
+        <h2>Estado Actual</h2>
+        <div id="status"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>Acciones de Prueba</h2>
+        <button onclick="checkLocalStorage()">Verificar localStorage</button>
+        <button onclick="clearStorage()">Limpiar localStorage</button>
+        <button onclick="goToLogin()">Ir a Login</button>
+        <button onclick="goToDashboard()">Ir a Dashboard</button>
+    </div>
+
+    <div class="test-section">
+        <h2>Información de Debug</h2>
+        <div id="debug"></div>
+    </div>
+
+    <script>
+        function updateStatus() {
+            const token = localStorage.getItem('token');
+            const userInfo = localStorage.getItem('userInfo');
+            const appVersion = localStorage.getItem('app_version');
+
+            let html = '<p class="info"><strong>Estado de localStorage:</strong></p>';
+
+            if (token) {
+                html += `<p class="success">✅ Token presente (${token.substring(0, 30)}...)</p>`;
+            } else {
+                html += '<p class="error">❌ No hay token</p>';
+            }
+
+            if (userInfo) {
+                const user = JSON.parse(userInfo);
+                html += `<p class="success">✅ Usuario: ${user.username} (${user.role})</p>`;
+                if (user.razon_social) {
+                    html += `<p class="success">✅ Empresa: ${user.razon_social}</p>`;
+                }
+            } else {
+                html += '<p class="error">❌ No hay información de usuario</p>';
+            }
+
+            html += `<p class="info">App Version: ${appVersion || 'No definida'}</p>`;
+
+            document.getElementById('status').innerHTML = html;
+        }
+
+        function checkLocalStorage() {
+            const token = localStorage.getItem('token');
+            const userInfo = localStorage.getItem('userInfo');
+
+            let debugHtml = '<pre>';
+            debugHtml += 'Token: ' + (token ? token.substring(0, 50) + '...' : 'null') + '\n';
+            debugHtml += 'UserInfo: ' + (userInfo ? userInfo : 'null') + '\n';
+            debugHtml += 'All keys: ' + Object.keys(localStorage).join(', ');
+            debugHtml += '</pre>';
+
+            document.getElementById('debug').innerHTML = debugHtml;
+            updateStatus();
+        }
+
+        function clearStorage() {
+            if (confirm('¿Estás seguro de que quieres limpiar el localStorage?')) {
+                localStorage.clear();
+                alert('localStorage limpiado');
+                updateStatus();
+            }
+        }
+
+        function goToLogin() {
+            window.location.href = '/client/login/';
+        }
+
+        function goToDashboard() {
+            window.location.href = '/client/dashboard/';
+        }
+
+        // Auto-update status on load
+        updateStatus();
+    </script>
+
+    <div class="test-section">
+        <h2>📋 Instrucciones de Prueba</h2>
+        <ol>
+            <li>Limpia el localStorage usando el botón "Limpiar localStorage"</li>
+            <li>Ve a "Ir a Login" y haz login con tus credenciales</li>
+            <li>Después del login, deberías ser redirigido automáticamente al dashboard del cliente</li>
+            <li>Si vuelves a ver la página de "Estamos trabajando para usted", hay un problema</li>
+            <li>Verifica la consola del navegador para ver los logs de error</li>
+        </ol>
+    </div>
+
+    <div class="test-section">
+        <h2>🔍 ¿Qué se corrigió?</h2>
+        <ul>
+            <li><strong>Problema:</strong> Después del login, el usuario era redirigido a <code>http://localhost/</code> (página de mantenimiento)</li>
+            <li><strong>Causa:</strong> La función <code>setupSessionToken()</code> no enviaba el token JWT en los headers al llamar a <code>/api/auth/session-token</code></li>
+            <li><strong>Solución:</strong> Se modificó la función para que:
+                <ul>
+                    <li>Verifique que exista un token en localStorage</li>
+                    <li>Envíe el token en el header <code>Authorization: Bearer [token]</code></li>
+                    <li>Maneje errores de manera más clara con console.error()</li>
+                </ul>
+            </li>
+        </ul>
+    </div>
+</body>
+</html>

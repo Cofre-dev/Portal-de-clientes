@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Test Simple - NO CIERRES ESTA VENTANA</title>
+    <style>
+        body {
+            font-family: monospace;
+            padding: 20px;
+            background: #000;
+            color: #0f0;
+        }
+        .box {
+            background: #111;
+            border: 2px solid #0f0;
+            padding: 15px;
+            margin: 10px 0;
+        }
+        button {
+            background: #0f0;
+            color: #000;
+            border: none;
+            padding: 15px 30px;
+            font-size: 18px;
+            cursor: pointer;
+            font-weight: bold;
+            margin: 10px;
+        }
+        button:hover { background: #0ff; }
+        #output {
+            white-space: pre-wrap;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <h1>🔍 TEST SIMPLE - LEE ESTO</h1>
+
+    <div class="box">
+        <h2>INSTRUCCIONES:</h2>
+        <p>1. Click en "INICIAR TEST"</p>
+        <p>2. Ingresa tus credenciales</p>
+        <p>3. NO CIERRES ESTA VENTANA</p>
+        <p>4. COPIA TODO el texto que aparezca abajo</p>
+    </div>
+
+    <button onclick="iniciarTest()">🚀 INICIAR TEST</button>
+    <button onclick="copiarResultados()">📋 COPIAR RESULTADOS</button>
+
+    <div class="box">
+        <h2>RESULTADOS:</h2>
+        <div id="output"></div>
+    </div>
+
+    <script>
+        let outputDiv = document.getElementById('output');
+
+        function log(msg) {
+            outputDiv.textContent += msg + '\n';
+            console.log(msg);
+        }
+
+        function copiarResultados() {
+            const text = outputDiv.textContent;
+            navigator.clipboard.writeText(text).then(() => {
+                alert('✅ Resultados copiados al portapapeles!\n\nPega esto en el chat.');
+            });
+        }
+
+        async function iniciarTest() {
+            outputDiv.textContent = '';
+            log('═══════════════════════════════════════');
+            log('TEST INICIADO: ' + new Date().toLocaleString());
+            log('═══════════════════════════════════════\n');
+
+            // Paso 1: Verificar localStorage ANTES del login
+            log('[1] VERIFICANDO LOCALSTORAGE INICIAL:');
+            log('   token: ' + (localStorage.getItem('token') ? 'EXISTS' : 'NO EXISTE'));
+            log('   userInfo: ' + (localStorage.getItem('userInfo') ? 'EXISTS' : 'NO EXISTE'));
+            log('   app_version: ' + (localStorage.getItem('app_version') || 'NO EXISTE'));
+            log('   admin_token: ' + (localStorage.getItem('admin_token') ? 'EXISTS' : 'NO EXISTE'));
+            log('');
+
+            // Paso 2: Pedir credenciales
+            const username = prompt('Ingresa tu USUARIO de cliente:');
+            if (!username) {
+                log('[ERROR] No ingresaste usuario');
+                return;
+            }
+
+            const password = prompt('Ingresa tu CONTRASEÑA:');
+            if (!password) {
+                log('[ERROR] No ingresaste contraseña');
+                return;
+            }
+
+            log('[2] CREDENCIALES INGRESADAS:');
+            log('   Username: ' + username);
+            log('   Password: ' + password.replace(/./g, '*'));
+            log('');
+
+            // Paso 3: Hacer login
+            log('[3] ENVIANDO LOGIN REQUEST...');
+
+            try {
+                const response = await fetch('/api/auth/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    credentials: 'include',
+                    body: JSON.stringify({ username, password, csrf_token: 'test' })
+                });
+
+                log('   Response Status: ' + response.status + ' ' + response.statusText);
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    log('[ERROR] Login falló: ' + (data.error || 'Error desconocido'));
+                    log('   Response completo: ' + JSON.stringify(data, null, 2));
+                    return;
+                }
+
+                log('[✓] Login exitoso!');
+                log('   User: ' + data.user.username);
+                log('   Role: ' + data.user.role);
+                log('   Token length: ' + data.token.length);
+                log('');
+
+                // Paso 4: Guardar en localStorage
+                log('[4] GUARDANDO EN LOCALSTORAGE...');
+                localStorage.clear();
+                localStorage.setItem('token', data.token);
+                localStorage.setItem('userInfo', JSON.stringify(data.user));
+                localStorage.setItem('app_version', '1.1.0');
+                log('[✓] Datos guardados');
+                log('');
+
+                // Paso 5: Verificar inmediatamente
+                log('[5] VERIFICANDO LOCALSTORAGE (INMEDIATAMENTE):');
+                await new Promise(resolve => setTimeout(resolve, 100));
+
+                const token = localStorage.getItem('token');
+                const userInfo = localStorage.getItem('userInfo');
+                const version = localStorage.getItem('app_version');
+
+                log('   token: ' + (token ? 'EXISTS (' + token.substring(0, 30) + '...)' : 'NO EXISTE!!!'));
+                log('   userInfo: ' + (userInfo ? 'EXISTS' : 'NO EXISTE!!!'));
+                log('   app_version: ' + (version || 'NO EXISTE!!!'));
+
+                if (userInfo) {
+                    const parsed = JSON.parse(userInfo);
+                    log('   userInfo.username: ' + parsed.username);
+                    log('   userInfo.role: ' + parsed.role);
+                }
+                log('');
+
+                // Paso 6: Simular limpiarTokensAntiguos
+                log('[6] SIMULANDO limpiarTokensAntiguos()...');
+                const CURRENT_VERSION = '1.1.0';
+                if (version !== CURRENT_VERSION) {
+                    log('[!!!] ERROR: Version no coincide!');
+                    log('   Esperado: ' + CURRENT_VERSION);
+                    log('   Actual: ' + version);
+                    log('   => limpiarTokensAntiguos() BORRARÁ los tokens!');
+                } else {
+                    log('[✓] Version correcta - tokens NO serán borrados');
+                }
+                log('');
+
+                // Paso 7: Esperar 2 segundos y verificar de nuevo
+                log('[7] ESPERANDO 2 SEGUNDOS...');
+                await new Promise(resolve => setTimeout(resolve, 2000));
+                log('[✓] 2 segundos pasados');
+                log('');
+
+                log('[8] VERIFICANDO LOCALSTORAGE (DESPUÉS DE 2 SEG):');
+                const token2 = localStorage.getItem('token');
+                const userInfo2 = localStorage.getItem('userInfo');
+                const version2 = localStorage.getItem('app_version');
+
+                log('   token: ' + (token2 ? 'TODAVIA EXISTE' : 'FUE BORRADO!!!'));
+                log('   userInfo: ' + (userInfo2 ? 'TODAVIA EXISTE' : 'FUE BORRADO!!!'));
+                log('   app_version: ' + (version2 || 'FUE BORRADO!!!'));
+                log('');
+
+                // Resultado final
+                log('═══════════════════════════════════════');
+                log('RESULTADO FINAL:');
+                log('═══════════════════════════════════════');
+
+                if (token2 && userInfo2 && version2) {
+                    log('✅ TODO OK - Los datos persisten!');
+                    log('');
+                    log('AHORA haz esto:');
+                    log('1. COPIA estos resultados (botón COPIAR RESULTADOS)');
+                    log('2. NO CIERRES ESTA VENTANA');
+                    log('3. Abre una NUEVA PESTAÑA');
+                    log('4. Ve a: http://localhost/client/dashboard/');
+                    log('5. Dime qué pasa');
+                } else {
+                    log('❌ ERROR - Los datos fueron borrados!');
+                    log('');
+                    log('Esto significa que algo está borrando los tokens.');
+                }
+
+            } catch (error) {
+                log('[ERROR] Exception: ' + error.message);
+                log('   Stack: ' + error.stack);
+            }
+        }
+    </script>
+</body>
+</html>

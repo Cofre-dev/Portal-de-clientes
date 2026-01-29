@@ -1,0 +1,12 @@
+{
+    "name": "ara-bustamante/portal-documentos",
+    "description": "Portal de documentos y gestion de clientes",
+    "require": {
+        "php": ">=8.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "backend/"
+        }
+    }
+}

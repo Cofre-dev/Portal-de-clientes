@@ -1,0 +1,33 @@
+# Directorios de trabajo
+.claude/
+.storage/
+.uploads/
+.data/
+
+# Archivos de entorno (CRÍTICO - nunca subir a git)
+.env
+.env.local
+.env.production
+
+# Logs de seguridad
+logs/
+*.log
+security_*.log
+
+# Caché y datos temporales
+cache/
+tmp/
+
+# Uploads de usuarios
+uploads/*
+!uploads/.gitkeep
+
+# Dependencias
+vendor/
+node_modules/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo

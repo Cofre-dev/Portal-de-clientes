@@ -1,0 +1,132 @@
+[
+    {
+        "cliente_id": "3",
+        "nombre": "IVA",
+        "codigo": "IVA",
+        "descripcion": "Documentos para el pago de IVA",
+        "is_active": true,
+        "created_at": "2025-09-30 19:17:42",
+        "updated_at": "2025-09-30 19:17:42",
+        "id": 1
+    },
+    {
+        "cliente_id": "4",
+        "nombre": "Cachantun",
+        "codigo": "aa",
+        "descripcion": "Documentos de cachantun",
+        "is_active": true,
+        "created_at": "2025-10-05 10:42:53",
+        "updated_at": "2025-10-05 10:42:53",
+        "id": 6
+    },
+    {
+        "cliente_id": "5",
+        "nombre": "Rodas de bahia",
+        "codigo": "RODAS_DE_BAHIA",
+        "descripcion": "Documentos de rodas de bahia",
+        "is_active": true,
+        "created_at": "2025-10-06 09:07:19",
+        "updated_at": "2025-10-06 09:07:19",
+        "id": 7
+    },
+    {
+        "cliente_id": "5",
+        "nombre": "Lexcorp",
+        "codigo": "a",
+        "descripcion": "Documentos de lexcorp",
+        "is_active": true,
+        "created_at": "2025-10-06 09:46:07",
+        "updated_at": "2025-10-06 09:46:07",
+        "id": 8
+    },
+    {
+        "cliente_id": "5",
+        "nombre": "Francisco allende",
+        "codigo": "Francisco",
+        "descripcion": "documentos personales de francisco",
+        "is_active": true,
+        "created_at": "2025-10-06 11:44:06",
+        "updated_at": "2025-10-06 11:44:06",
+        "id": 9
+    },
+    {
+        "cliente_id": "6",
+        "nombre": "Rodas de bahia",
+        "codigo": "RODAS_DE_BAHIA",
+        "descripcion": "Documentos de rodas",
+        "is_active": true,
+        "created_at": "2025-10-06 11:47:44",
+        "updated_at": "2025-10-06 11:47:44",
+        "id": 10
+    },
+    {
+        "cliente_id": "6",
+        "nombre": "ARCON",
+        "codigo": "ARCON001",
+        "descripcion": "PRUEBA DE EMPRESA",
+        "is_active": true,
+        "created_at": "2025-10-06 15:16:07",
+        "updated_at": "2025-10-06 15:16:07",
+        "id": 11
+    },
+    {
+        "cliente_id": "5",
+        "nombre": "Sydarta",
+        "codigo": "SYDARTA",
+        "descripcion": "Documentos de sydarta",
+        "is_active": true,
+        "created_at": "2025-10-07 08:50:30",
+        "updated_at": "2025-10-07 08:50:30",
+        "id": 13
+    },
+    {
+        "cliente_id": "1",
+        "nombre": "carpeta",
+        "codigo": "aa",
+        "descripcion": "aaa",
+        "is_active": true,
+        "created_at": "2025-10-09 14:30:09",
+        "updated_at": "2025-10-09 14:30:09",
+        "id": 14
+    },
+    {
+        "cliente_id": "7",
+        "nombre": "logistica",
+        "codigo": "LOGISTICA",
+        "descripcion": "aaa",
+        "is_active": true,
+        "created_at": "2025-10-24 17:08:29",
+        "updated_at": "2025-10-24 17:08:29",
+        "id": 15
+    },
+    {
+        "cliente_id": "8",
+        "nombre": "Morande",
+        "codigo": "a1",
+        "descripcion": "Morande con compañia",
+        "is_active": true,
+        "created_at": "2025-11-13 15:22:44",
+        "updated_at": "2025-11-13 15:22:44",
+        "id": 16
+    },
+    {
+        "cliente_id": "1",
+        "nombre": "Rodas de bahia",
+        "codigo": "RODAS_DE_BAHIA",
+        "descripcion": "rodas",
+        "is_active": true,
+        "created_at": "2025-12-04 20:14:27",
+        "updated_at": "2025-12-04 20:14:27",
+        "id": 17
+    },
+    {
+        "cliente_id": "2",
+        "nombre": "Rodas de bahia",
+        "codigo": "RODAS_DE_BAHIA",
+        "descripcion": "Rodas",
+        "is_active": true,
+        "created_at": "2026-01-29 13:33:46",
+        "updated_at": "2026-01-29 13:33:46",
+        "id": 18
+    }
+]

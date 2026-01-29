@@ -1,0 +1,35 @@
+RewriteEngine On
+
+# Asegurar que los headers de Authorization se pasen a PHP
+RewriteCond %{HTTP:Authorization} ^(.*)
+RewriteRule .* - [e=HTTP_AUTHORIZATION:%1]
+
+# Permitir headers de CORS para APIs
+Header always set Access-Control-Allow-Origin "*"
+Header always set Access-Control-Allow-Methods "GET, POST, PUT, DELETE, OPTIONS"
+Header always set Access-Control-Allow-Headers "Content-Type, Authorization, X-Authorization, X-Access-Token, X-Requested-With"
+
+# Manejar peticiones OPTIONS (preflight)
+RewriteCond %{REQUEST_METHOD} OPTIONS
+RewriteRule ^(.*)$ $1 [R=200,L]
+
+# Redirect API requests to api/index.php
+RewriteCond %{REQUEST_URI} ^/api/
+RewriteRule ^api/(.*)$ api/index.php [QSA,L]
+
+# Allow access to static files
+RewriteCond %{REQUEST_URI} \.(css|js|png|jpg|jpeg|gif|ico|svg|pdf|doc|docx|xls|xlsx)$
+RewriteRule ^(.*)$ - [L]
+
+# Allow access to uploads directory
+RewriteRule ^uploads/(.*)$ uploads/$1 [L]
+
+# Allow direct access to view directories (client, admin) and their subdirectories
+RewriteCond %{REQUEST_URI} ^/(client|admin)/[^/]+/?$
+RewriteRule ^(client|admin)/([^/]+)/?$ $1/$2/index.php [QSA,L]
+
+# Allow root access to unified login portal
+# RewriteRule ^/?$ index.php [QSA,L]
+
+# For other requests, let the directory structure handle them naturally
+# This allows the index.php files in subdirectories to be accessed directly

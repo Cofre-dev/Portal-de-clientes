@@ -1,0 +1,68 @@
+[
+    {
+        "id": 1,
+        "username": "admin",
+        "password": "$2y$10$oIdtVVawiYIe\/r\/\/Gcci0.X.n9ZHRH8YL8WI8CV\/\/hNIPrUAyBBry",
+        "email": "admin@araybustamante.com",
+        "role": "admin",
+        "is_active": true,
+        "debe_cambiar_password": false,
+        "created_at": "2024-01-01 00:00:00",
+        "updated_at": "2024-01-01 00:00:00"
+    },
+    {
+        "id": 2,
+        "username": "cliente1",
+        "password": "$2y$10$Z4vSxY00U1pdWzcVv67l5.6j24.gl6NrJDv.a32l96H4.xgkbsOHa",
+        "email": "cliente1@empresa.com",
+        "role": "cliente",
+        "is_active": true,
+        "debe_cambiar_password": false,
+        "created_at": "2024-01-01 00:00:00",
+        "updated_at": "2024-01-01 00:00:00"
+    },
+    {
+        "username": "fallende",
+        "password": "$2y$10$9cfEXjFg5KeEoX\/rxE0QiuTHroUb9UPbQXqkQl2P7V28zLwota9O6",
+        "email": "rojascofrem@gmail.com",
+        "role": "cliente",
+        "is_active": true,
+        "debe_cambiar_password": false,
+        "created_at": "2025-12-04 20:26:25",
+        "id": 3,
+        "updated_at": "2025-12-05 11:40:21"
+    },
+    {
+        "username": "mcofre",
+        "password": "$2y$10$zB4BObmJY81YURY6eLorbe85uLoE6fgG22AFwDuVDaU5rhpyTaPse",
+        "email": "rojascofrema@gmail.com",
+        "role": "admin",
+        "is_active": true,
+        "debe_cambiar_password": false,
+        "id": 4,
+        "created_at": "2025-12-05 11:50:31",
+        "updated_at": "2025-12-05 12:20:55"
+    },
+    {
+        "username": "rpalacios",
+        "password": "$2y$10$bh4yc7efzxUxuEe7hu7Bpe.YUSdda2s\/RdbynMLxgCjGSCD5LrHei",
+        "email": "contacto@araybustamante.cl",
+        "role": "admin",
+        "is_active": true,
+        "debe_cambiar_password": true,
+        "id": 5,
+        "created_at": "2025-12-05 17:03:45",
+        "updated_at": "2025-12-05 17:03:45"
+    },
+    {
+        "username": "testing",
+        "password": "$2y$10$I1pMCAK1nkT3K2s\/Xqde8.4i5cDqNgttkaJknFY94wsbVt\/ClgKHK",
+        "email": "empresaprueba@testing.cl",
+        "role": "cliente",
+        "is_active": true,
+        "debe_cambiar_password": true,
+        "created_at": "2026-01-28 19:36:04",
+        "id": 6,
+        "updated_at": "2026-01-28 19:36:04"
+    }
+]
