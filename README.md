@@ -1,4 +1,4 @@
-# Portal de Clientes - ARA & Bustamante
+# Portal de Clientes
 
 Sistema de gestión documental para clientes y administradores con interfaz moderna y optimizada.
 
